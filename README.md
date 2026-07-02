@@ -81,31 +81,6 @@ graph TD
 
 ![GuardianOne Cover Banner](assets/cover_page_banner.png)
 
-## Push to GitHub
-
-1. Create a new repo at https://github.com/new
-   - Name: guardian-one
-   - Visibility: Public or Private
-   - Do NOT initialize with README (you already have one)
-
-2. In your terminal, navigate into your project folder:
-   cd guardian-one
-   git init
-   git add .
-   git commit -m "Initial commit: guardian-one ADK agent"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/guardian-one.git
-   git push -u origin main
-
-3. Verify .gitignore includes:
-   .env          ← your API key — must NEVER be pushed
-   .venv/
-   __pycache__/
-   *.pyc
-   .adk/
-
-⚠ NEVER push .env to GitHub. Your API key will be exposed publicly.
-
 ## Troubleshooting
 
 1. **Error: `No such command 'playground'`**: Check that `google-agents-cli` is upgraded to `>=0.5.0` or run the `adk web` command directly: `uv run adk web app --host 127.0.0.1 --port 18081`.
@@ -115,7 +90,3 @@ graph TD
    Get-Process -Id (Get-NetTCPConnection -LocalPort 18081, 8090 -ErrorAction SilentlyContinue).OwningProcess | Stop-Process -Force
    uv run adk web app --host 127.0.0.1 --port 18081 --reload_agents
    ```
-
-## Demo Script
-
-NARration script is located at [DEMO_SCRIPT.txt](DEMO_SCRIPT.txt).
